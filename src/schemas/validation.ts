@@ -22,6 +22,7 @@ export const calculationSchema = z.object({
   noWoodenBait: z.boolean(),
   ironManView: z.boolean(),
   instantBuyPrices: z.boolean(),
+  instantSellPrices: z.boolean(),
   craftPenalty: z.number().min(0),
 });
 

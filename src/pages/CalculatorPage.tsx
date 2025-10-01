@@ -70,6 +70,7 @@ const performCalculation = async (
     noWoodenBait: formData.noWoodenBait,
     rateAsCoinValue: !formData.ironManView,
     craftPenalty: formData.craftPenalty,
+    sellPrice: formData.ironManView ? filteredCustomRates: await dataService.loadShardPrice(formData.instantSellPrices),
   };
 
   callbacks.setCurrentParams(params);

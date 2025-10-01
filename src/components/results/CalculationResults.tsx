@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Clock, Coins, Hammer, Target, BarChart3, TicketPercent } from "lucide-react";
-import {formatLargeNumber, formatNumber, formatTime } from "../../utilities";
+import { Clock, Coins, Hammer, Target, BarChart3 } from "lucide-react";
+import {formatLargeNumber, formatTime } from "../../utilities";
 import type {RecipeTree, CalculationResultsProps} from "../../types/types";
 import { RecipeTreeNode } from "../tree";
 import { RecipeOverrideManager } from "../forms";
@@ -251,11 +251,11 @@ export const CalculationResults: React.FC<CalculationResultsProps> = ({
         {!ironManView && (
           <>
             <SummaryCard icon={Coins} iconColor="text-yellow-400" label="Cost per Shard" value={formatLargeNumber(result.timePerShard)} />
+            <SummaryCard icon={Coins} iconColor="text-yellow-400" label="Profit per Shard" value={formatLargeNumber(result.profitPerCraft)} />
             <SummaryCard icon={Target} iconColor="text-blue-400" label="Total Cost" value={formatLargeNumber(result.totalTime)} />
-            <SummaryCard icon={TicketPercent} iconColor="text-purple-400" label="Total Coins Saved" value={formatLargeNumber((result.totalShardsProduced * data.shards[targetShard].rate) - result.totalTime)} />
+            <SummaryCard icon={Target} iconColor="text-purple-400" label="Total Profit" value={formatLargeNumber(result.totalprofit)} />
           </>
         )}
-        <SummaryCard icon={BarChart3} iconColor="text-green-400" label="Shards Produced" value={formatNumber(result.totalShardsProduced).toString()} />
         <SummaryCard
           icon={Hammer}
           iconColor="text-orange-400"

@@ -89,6 +89,7 @@ export interface CalculationParams {
   noWoodenBait: boolean;
   rateAsCoinValue: boolean;
   craftPenalty: number;
+  sellPrice: { [shardId: string]: number }
 }
 
 export interface CalculationResult {
@@ -99,6 +100,8 @@ export interface CalculationResult {
   totalQuantities: Map<string, number>;
   totalFusions: number;
   craftTime: number;
+  profitPerCraft: number;
+  totalprofit: number;
   tree: RecipeTree;
 }
 

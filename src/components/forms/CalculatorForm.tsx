@@ -87,6 +87,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({ onSubmit }) => {
     const currentQuantity = form.quantity;
     const currentIronManView = form.ironManView;
     const currentInstantBuyPrices = form.instantBuyPrices;
+    const currentInstantSellPrices = form.instantSellPrices;
     // Reset to default, then immediately restore shard and quantity
     const resetFormData: CalculationFormData = {
       shard: currentShard,
@@ -110,6 +111,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({ onSubmit }) => {
       noWoodenBait: false,
       ironManView: currentIronManView,
       instantBuyPrices: currentInstantBuyPrices,
+      instantSellPrices: currentInstantSellPrices,
       craftPenalty: currentIronManView ? 0.8 : 1000,
     };
     setForm(resetFormData);
@@ -394,6 +396,10 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({ onSubmit }) => {
               {/* Instant Buy Prices Switch */}
               {!form.ironManView && (
                 <ToggleSwitch id="instantBuyPrices" label="Use Instant Buy Prices" checked={form.instantBuyPrices} onChange={(checked) => handleInputChange("instantBuyPrices", checked)} />
+              )}
+              {/* Instant Buy Prices Switch */}
+              {!form.ironManView && (
+                  <ToggleSwitch id="instantSellPrices" label="Use Instant Sell Prices" checked={form.instantSellPrices} onChange={(checked) => handleInputChange("instantSellPrices", checked)} />
               )}
             </div>
           </div>

@@ -88,7 +88,7 @@ export class DataService {
 
   async loadShardCosts(useInstantBuyPrices: boolean): Promise<Record<string, number>> {
     const cacheKey = useInstantBuyPrices ? "instant_buy" : "buy_offer";
-  
+
     if (this.bazaarPriceCache?.[cacheKey]) {
       return this.bazaarPriceCache[cacheKey];
     }
@@ -105,6 +105,26 @@ export class DataService {
   
     return this.bazaarPriceCache[cacheKey];
   }
+
+    async loadShardPrice(useInstantSellPrices: boolean): Promise<Record<string, number>> {
+        const cacheKey = useInstantSellPrices ? "instant_sell" : "sell_offer";
+
+        if (this.bazaarPriceCache?.[cacheKey]) {
+            return this.bazaarPriceCache[cacheKey];
+        }
+
+        const bazaarData = await this.fetchApi<BazaarData>("/bazaar");
+        const shards = await this.loadShards();
+        this.bazaarPriceCache = this.bazaarPriceCache ?? {};
+        this.bazaarPriceCache[cacheKey] = {};
+
+        for (const shard of shards) {
+            const price = bazaarData.products[`${shard.internal_id}`]?.quick_status;
+            this.bazaarPriceCache[cacheKey][shard.id] = useInstantSellPrices ? price?.sellPrice : price?.buyPrice;
+        }
+
+        return this.bazaarPriceCache[cacheKey];
+    }
 
   async searchShards(query: string): Promise<ShardWithKey[]> {
     const shards = await this.loadShards();

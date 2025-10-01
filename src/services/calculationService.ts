@@ -45,6 +45,7 @@ export class CalculationService {
       customKuudraTime: params.customKuudraTime,
       kuudraTimeSeconds: params.kuudraTimeSeconds,
       noWoodenBait: params.noWoodenBait,
+      sellPrice: params.sellPrice,
     });
   }
 
@@ -833,6 +834,7 @@ export class CalculationService {
         totalQuantities: new Map<string, number>(),
         totalFusions: 0,
         craftTime: 0,
+        profitPerCraft: 0,
         tree: { shard: targetShard, method: "direct", quantity: 0 },
       };
     }
@@ -865,11 +867,12 @@ export class CalculationService {
         if (shard) {
             const weight = this.getDirectCost(shard, params.rateAsCoinValue) * quantity;
             shardWeights.set(shardId, weight);
+
         }
     }
     const totalTime = Array.from(shardWeights.values()).reduce((sum, weight) => sum + weight, 0) + craftTime;
     const timePerShard = totalTime / totalShardsProduced;
-
+    const sellPrice: number = params.sellPrice[targetShard] - timePerShard;
     return {
       timePerShard,
       totalTime,
@@ -878,6 +881,7 @@ export class CalculationService {
       totalQuantities,
       totalFusions: craftCounter.total,
       craftTime,
+      profitPerCraft: sellPrice,
       tree,
     };
   }

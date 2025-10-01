@@ -88,6 +88,8 @@ self.onmessage = async (e: MessageEvent<StartMsg>) => {
     }
     const totalTime = Array.from(shardWeights.values()).reduce((sum, weight) => sum + weight, 0) + craftTime;
     const timePerShard = totalTime / totalShardsProduced;
+    const profitPerCraft: number = params.sellPrice[targetShard] - timePerShard;
+    const totalProfit: number = profitPerCraft * totalShardsProduced;
 
     const result: CalculationResult = {
       timePerShard,
@@ -97,6 +99,8 @@ self.onmessage = async (e: MessageEvent<StartMsg>) => {
       totalQuantities,
       totalFusions: craftCounter.total,
       craftTime,
+      profitPerCraft: profitPerCraft,
+      totalprofit: totalProfit,
       tree,
     };
 
